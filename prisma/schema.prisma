@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  team      Team?
+  memberships TeamMember[]
+}
+
+model Team {
+  id          String        @id @default(cuid())
+  name        String
+  owner       User          @relation(fields: [ownerId], references: [id])
+  ownerId     String        @unique
+  players     Player[]
+  matches     Match[]
+  createdAt   DateTime      @default(now())
+  Competition Competition[]
+  members     TeamMember[]
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  team      Team     @relation(fields: [teamId], references: [id])
+  teamId    String
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  role      String   // owner, member
+  createdAt DateTime @default(now())
+
+  @@unique([teamId, userId])
+}
+
+model Player {
+  id         String               @id @default(cuid())
+  team       Team                 @relation(fields: [teamId], references: [id])
+  teamId     String
+  name       String
+  nickname   String?
+  position   String
+  foot       String?
+  number     Int?
+  lineups    LineupEntry[]
+  attendance PlayerAvailability[]
+  events     MatchEvent[]         @relation("PlayerEvents") // cards or generic events tied to player
+  goals      MatchEvent[]         @relation("GoalScorer")
+  assists    MatchEvent[]         @relation("AssistGiver")
+  createdAt  DateTime             @default(now())
+}
+
+model Competition {
+  id        String   @id @default(cuid())
+  name      String
+  type      String // league, knockout, friendly
+  team      Team     @relation(fields: [teamId], references: [id])
+  teamId    String
+  matches   Match[]
+  createdAt DateTime @default(now())
+}
+
+model Match {
+  id            String               @id @default(cuid())
+  team          Team                 @relation(fields: [teamId], references: [id])
+  teamId        String
+  opponentName  String
+  competition   Competition?         @relation(fields: [competitionId], references: [id])
+  competitionId String?
+  date          DateTime
+  location      String?
+  scoreFor      Int?
+  scoreAgainst  Int?
+  type          String // friendly, league, cup
+  status        String               @default("scheduled")
+  lineups       LineupEntry[]
+  events        MatchEvent[]
+  attendance    PlayerAvailability[]
+  createdAt     DateTime             @default(now())
+}
+
+model PlayerAvailability {
+  id        String   @id @default(cuid())
+  match     Match    @relation(fields: [matchId], references: [id])
+  matchId   String
+  player    Player   @relation(fields: [playerId], references: [id])
+  playerId  String
+  status    String // present, absent
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@unique([matchId, playerId])
+}
+
+model LineupEntry {
+  id        String   @id @default(cuid())
+  match     Match    @relation(fields: [matchId], references: [id])
+  matchId   String
+  player    Player   @relation(fields: [playerId], references: [id])
+  playerId  String
+  role      String // starter, sub
+  inMinute  Int?
+  outMinute Int?
+  createdAt DateTime @default(now())
+
+  @@unique([matchId, playerId])
+}
+
+model MatchEvent {
+  id        String   @id @default(cuid())
+  match     Match    @relation(fields: [matchId], references: [id])
+  matchId   String
+  type      String // goal, assist, yellow, red
+  minute    Int?
+  scorer    Player?  @relation("GoalScorer", fields: [scorerId], references: [id])
+  scorerId  String?
+  assist    Player?  @relation("AssistGiver", fields: [assistId], references: [id])
+  assistId  String?
+  player    Player?  @relation("PlayerEvents", fields: [playerId], references: [id]) // cards
+  playerId  String?
+  createdAt DateTime @default(now())
+}
