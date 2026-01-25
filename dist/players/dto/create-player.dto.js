@@ -17,6 +17,7 @@ class CreatePlayerDto {
     nickname;
     position;
     foot;
+    photoUrl;
     number;
 }
 exports.CreatePlayerDto = CreatePlayerDto;
@@ -43,6 +44,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreatePlayerDto.prototype, "foot", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePlayerDto.prototype, "photoUrl", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsInt)(),

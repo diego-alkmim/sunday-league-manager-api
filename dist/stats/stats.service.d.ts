@@ -5,16 +5,19 @@ export declare class StatsService {
     topScorers(teamId: string, competitionId?: string, year?: number): Promise<{
         playerId: string | null;
         playerName: string;
+        playerNickname: string | null;
         goals: number;
     }[]>;
     topAssists(teamId: string, competitionId?: string, year?: number): Promise<{
         playerId: string | null;
         playerName: string;
+        playerNickname: string | null;
         assists: number;
     }[]>;
     cards(teamId: string, competitionId?: string, year?: number): Promise<{
         playerId: string | null;
         playerName: string;
+        playerNickname: string | null;
         type: string;
         count: number;
     }[]>;

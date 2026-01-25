@@ -37,11 +37,12 @@ let StatsService = class StatsService {
             orderBy: { _count: { scorerId: 'desc' } },
         });
         const ids = grouped.map((g) => g.scorerId).filter(Boolean);
-        const players = await this.prisma.player.findMany({ where: { id: { in: ids } } });
-        const nameMap = new Map(players.map((p) => [p.id, p.name]));
+        const players = await this.prisma.player.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, nickname: true } });
+        const nameMap = new Map(players.map((p) => [p.id, { name: p.name, nickname: p.nickname }]));
         return grouped.map((g) => ({
             playerId: g.scorerId,
-            playerName: nameMap.get(g.scorerId ?? '') ?? 'Jogador',
+            playerName: nameMap.get(g.scorerId ?? '')?.name ?? 'Jogador',
+            playerNickname: nameMap.get(g.scorerId ?? '')?.nickname ?? null,
             goals: g._count.scorerId,
         }));
     }
@@ -65,11 +66,12 @@ let StatsService = class StatsService {
             orderBy: { _count: { assistId: 'desc' } },
         });
         const ids = grouped.map((g) => g.assistId).filter(Boolean);
-        const players = await this.prisma.player.findMany({ where: { id: { in: ids } } });
-        const nameMap = new Map(players.map((p) => [p.id, p.name]));
+        const players = await this.prisma.player.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, nickname: true } });
+        const nameMap = new Map(players.map((p) => [p.id, { name: p.name, nickname: p.nickname }]));
         return grouped.map((g) => ({
             playerId: g.assistId,
-            playerName: nameMap.get(g.assistId ?? '') ?? 'Jogador',
+            playerName: nameMap.get(g.assistId ?? '')?.name ?? 'Jogador',
+            playerNickname: nameMap.get(g.assistId ?? '')?.nickname ?? null,
             assists: g._count.assistId,
         }));
     }
@@ -92,11 +94,12 @@ let StatsService = class StatsService {
             _count: { playerId: true },
         });
         const ids = grouped.map((g) => g.playerId).filter(Boolean);
-        const players = await this.prisma.player.findMany({ where: { id: { in: ids } } });
-        const nameMap = new Map(players.map((p) => [p.id, p.name]));
+        const players = await this.prisma.player.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, nickname: true } });
+        const nameMap = new Map(players.map((p) => [p.id, { name: p.name, nickname: p.nickname }]));
         return grouped.map((g) => ({
             playerId: g.playerId,
-            playerName: nameMap.get(g.playerId ?? '') ?? 'Jogador',
+            playerName: nameMap.get(g.playerId ?? '')?.name ?? 'Jogador',
+            playerNickname: nameMap.get(g.playerId ?? '')?.nickname ?? null,
             type: g.type,
             count: g._count.playerId,
         }));

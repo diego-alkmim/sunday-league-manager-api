@@ -4,5 +4,6 @@ export declare class CreatePlayerDto {
     nickname?: string;
     position: string;
     foot?: string;
+    photoUrl?: string;
     number?: number;
 }

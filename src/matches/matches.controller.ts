@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards, Delete } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+  Delete,
+} from '@nestjs/common';
 import { MatchesService } from './matches.service';
 import { CreateMatchDto } from './dto/create-match.dto';
 import { UpdateMatchDto } from './dto/update-match.dto';
@@ -27,7 +37,12 @@ export class MatchesController {
     const resolvedYear = year ? Number(year) : undefined;
     const resolvedTake = take ? Number(take) : 10;
     const resolvedSkip = skip ? Number(skip) : 0;
-    return this.matchesService.list(resolvedTeamId, resolvedYear, resolvedTake, resolvedSkip);
+    return this.matchesService.list(
+      resolvedTeamId,
+      resolvedYear,
+      resolvedTake,
+      resolvedSkip,
+    );
   }
 
   @Get(':id')
@@ -41,7 +56,11 @@ export class MatchesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateMatchDto, @CurrentUser() user: any) {
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateMatchDto,
+    @CurrentUser() user: any,
+  ) {
     return this.matchesService.update(id, dto, user?.teamId);
   }
 
@@ -51,7 +70,11 @@ export class MatchesController {
   }
 
   @Post(':id/lineup')
-  setLineup(@Param('id') id: string, @Body() dto: SetLineupDto, @CurrentUser() user: any) {
+  setLineup(
+    @Param('id') id: string,
+    @Body() dto: SetLineupDto,
+    @CurrentUser() user: any,
+  ) {
     return this.matchesService.setLineup(id, dto, user?.teamId);
   }
 

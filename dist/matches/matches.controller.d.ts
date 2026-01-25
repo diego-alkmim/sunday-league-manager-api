@@ -54,25 +54,7 @@ export declare class MatchesController {
             outMinute: number | null;
             createdAt: Date;
         })[];
-        attendance: {
-            id: string;
-            matchId: string;
-            playerId: string;
-            status: string;
-            note: string | null;
-            createdAt: Date;
-        }[];
         events: ({
-            player: {
-                id: string;
-                teamId: string;
-                name: string;
-                nickname: string | null;
-                position: string;
-                foot: string | null;
-                number: number | null;
-                createdAt: Date;
-            } | null;
             scorer: {
                 id: string;
                 teamId: string;
@@ -93,6 +75,16 @@ export declare class MatchesController {
                 number: number | null;
                 createdAt: Date;
             } | null;
+            player: {
+                id: string;
+                teamId: string;
+                name: string;
+                nickname: string | null;
+                position: string;
+                foot: string | null;
+                number: number | null;
+                createdAt: Date;
+            } | null;
         } & {
             id: string;
             matchId: string;
@@ -103,6 +95,14 @@ export declare class MatchesController {
             playerId: string | null;
             createdAt: Date;
         })[];
+        attendance: {
+            id: string;
+            matchId: string;
+            playerId: string;
+            status: string;
+            note: string | null;
+            createdAt: Date;
+        }[];
     } & {
         id: string;
         teamId: string;

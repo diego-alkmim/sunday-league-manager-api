@@ -20,6 +20,10 @@ export class CreatePlayerDto {
   foot?: string;
 
   @IsOptional()
+  @IsString()
+  photoUrl?: string;
+
+  @IsOptional()
   @IsInt()
   number?: number;
 }
